@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VidyaSetu AI — Vernacular Concept-Bridge, Hindi Voice Viva &amp; Career GPS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 6px 24px -6px rgba(15, 23, 42, 0.06)',
+            'card-dark': '0 10px 30px -6px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Warm, student-friendly soft background */
+    .app-surface {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.06) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 48%);
+    }
+
+    .dark .app-surface {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.11) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 48%);
+    }
+
+    /* Smooth panel reveal */
+    .module-panel {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Live status radar dot */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      75% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: pulseRing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Mic recording animation */
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+      50% { box-shadow: 0 0 0 16px rgba(225, 29, 72, 0); }
+    }
+    .mic-recording {
+      animation: micPulse 1.35s infinite;
+    }
+  </style>
+</head>
+<body class="app-surface min-h-screen text-slate-900 dark:text-slate-100 transition-colors duration-200 pb-24 lg:pb-8 flex flex-col">
+
+  <!-- =====================================================================
+       TOP NAVBAR (BRAND, LIVE STATUS, LANGUAGE, THEME, PITCH & SETTINGS)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-card dark:shadow-card-dark px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Brand & Subtitle -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                VidyaSetu <span class="text-emerald-600 dark:text-emerald-400">AI</span>
+              </h1>
+              <!-- Status Badge -->
+              <span id="modeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25">
+                <span id="modeDot" class="relative w-2 h-2 rounded-full bg-amber-500 text-amber-500 live-dot"></span>
+                <span id="modeLabel">Offline Smart Mode</span>
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 line-clamp-1" data-i18n="subtitle">
+              Vernacular Concept-Bridge, Hindi Voice Viva &amp; Beyond-Textbooks Career GPS for Indian Students
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Language Switcher -->
+          <button onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+            <i data-lucide="languages" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+            <span id="langToggleText">English → हिंदी</span>
+          </button>
+
+          <!-- Light/Dark Theme Toggle -->
+          <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer" aria-label="Toggle Theme">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+
+          <!-- About & NIC 2.0 Pitch Button -->
+          <button onclick="openPitchModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs transition-colors cursor-pointer">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline" data-i18n="pitchBtn">About &amp; NIC 2.0 Pitch</span>
+            <span class="sm:hidden">Pitch</span>
+          </button>
+
+          <!-- Settings Gear Button -->
+          <button onclick="openSettingsModal()" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 transition-colors cursor-pointer" aria-label="Settings">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       NON-INTRUSIVE TOAST MESSAGE
+  ====================================================================== -->
+  <div id="toastBanner" class="fixed top-20 right-4 z-50 hidden max-w-sm bg-slate-900 dark:bg-emerald-950 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 dark:border-emerald-500/40 text-xs font-bold flex items-center gap-2.5">
+    <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastMessage">Updated!</span>
+  </div>
+
+  <!-- =====================================================================
+       MAIN WORKSPACE SHELL (DESKTOP SIDEBAR + RESPONSIVE CONTENT)
+  ====================================================================== -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 flex flex-col lg:flex-row gap-5">
+
+    <!-- DESKTOP SIDEBAR NAVIGATION -->
+    <aside class="hidden lg:flex flex-col justify-between w-64 shrink-0 sticky top-24 h-[calc(100vh-7.5rem)] rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-card dark:shadow-card-dark">
+      <div class="space-y-2">
+        <p class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2" data-i18n="menuTitle">
+          Student Learning OS
+        </p>
+
+        <button onclick="switchModule('bridge')" id="nav-desk-bridge" class="desk-tab w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs font-extrabold transition-all cursor-pointer bg-emerald-600 text-white shadow-xs">
+          <i data-lucide="book-open-check" class="w-4 h-4 shrink-0"></i>
+          <span data-i18n="tabBridge">1. Concept Bridge</span>
+        </button>
+
+        <button onclick="switchModule('viva')" id="nav-desk-viva" class="desk-tab w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs font-extrabold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="mic" class="w-4 h-4 shrink-0"></i>
+          <span data-i18n="tabViva">2. Hindi Voice Viva</span>
+        </button>
+
+        <button onclick="switchModule('vault')" id="nav-desk-vault" class="desk-tab w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs font-extrabold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <span class="flex items-center gap-3">
+            <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="tabVault">3. Term-Vault &amp; Quiz</span>
+          </span>
+          <span id="sidebarVaultBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">6</span>
+        </button>
+
+        <button onclick="switchModule('career')" id="nav-desk-career" class="desk-tab w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs font-extrabold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
+          <span data-i18n="tabCareer">4. Beyond Books GPS</span>
+        </button>
+      </div>
+
+      <!-- Active Student Goal Card -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-indigo-500/10 border border-emerald-500/20 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400" data-i18n="activeTrackLabel">Active Track</span>
+          <span id="sidebarClassTag" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">Class 11</span>
+        </div>
+        <p id="sidebarGoalText" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">
+          AI &amp; Data Science Engineer
+        </p>
+        <button onclick="syncLiveRadar(true)" class="w-full py-2 px-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700 text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+          <i data-lucide="refresh-cw" id="sidebarSyncSpin" class="w-3 h-3"></i>
+          <span data-i18n="syncBtnShort">Sync Live AI Tips</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <main class="flex-1 min-w-0 space-y-5">
+
+      <!-- =================================================================
+           TOP BANNER: LIVE AI UPDATES & VERIFIED PORTAL RADAR
+      ================================================================== -->
+      <section class="rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-card dark:shadow-card-dark">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-100 dark:border-slate-800">
+          <div class="flex items-start sm:items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+              <i data-lucide="radio" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white" data-i18n="radarTitle">
+                  Live AI Updates &amp; Verified Portal Radar
+                </h2>
+                <span id="radarUpdatedAt" class="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                  Verified Official Portals • Ready
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400" data-i18n="radarDesc">
+                AI generates personalized study &amp; skill tips paired strictly with verified Indian government &amp; free learning portals.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="syncLiveRadar(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-xs transition-colors cursor-pointer shrink-0 self-start sm:self-auto">
+            <i data-lucide="refresh-cw" id="bannerSyncSpin" class="w-3.5 h-3.5"></i>
+            <span data-i18n="syncBtn">Sync Live AI Tips</span>
+          </button>
+        </div>
+
+        <!-- 3 Verified Radar Cards -->
+        <div id="radarGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODULE 1: CONCEPT BRIDGE (भाषा सेतु)
+      ================================================================== -->
+      <section id="panel-bridge" class="module-panel space-y-5">
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 mb-1">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              <span>NCERT English → Simple Hindi/Hinglish + Desi Analogy</span>
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="bridgeTitle">
+              Concept Bridge (भाषा सेतु)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="bridgeDesc">
+              Paste any difficult English NCERT paragraph or upload a book page photo to get simple Hindi points, a Desi analogy, and saved vocabulary.
+            </p>
+          </div>
+
+          <!-- 3 One-Click Realistic NCERT Samples -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="loadBridgeSample(0)" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-500/20 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+              ⚡ Newton's 2nd Law &amp; Momentum
+            </button>
+            <button onclick="loadBridgeSample(1)" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-500/20 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+              🌿 Photosynthesis &amp; Chloroplast
+            </button>
+            <button onclick="loadBridgeSample(2)" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-500/20 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
+              🧪 Electrolysis &amp; Ions
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Input Form -->
+          <div class="lg:col-span-5 rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-4 h-fit">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1" data-i18n="labelClass">Class</label>
+                <select id="bridgeClass" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 11" selected>Class 11</option>
+                  <option value="Class 12">Class 12</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1" data-i18n="labelSubject">Subject</label>
+                <select id="bridgeSubject" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="Physics" selected>Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Social Science">Social Science</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-bold text-slate-500 dark:text-slate-400" data-i18n="labelNcertInput">English NCERT Paragraph</label>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 text-[11px] font-bold cursor-pointer">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="uploadPhotoBtn">Upload Book Page Photo</span>
+                  <input type="file" accept="image/*" onchange="handleBridgePhoto(event)" class="hidden" />
+                </label>
+              </div>
+              <textarea id="bridgeInputText" rows="5" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Paste any difficult English NCERT paragraph here..."></textarea>
+            </div>
+
+            <!-- Book Page Photo Preview -->
+            <div id="bridgePhotoBox" class="hidden relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-2">
+              <img id="bridgePhotoImg" src="" alt="Uploaded NCERT Page" class="max-h-36 mx-auto rounded-xl object-contain" />
+              <button onclick="clearBridgePhoto()" class="absolute top-2.5 right-2.5 p-1 rounded-full bg-slate-900/80 text-white hover:bg-slate-900 cursor-pointer">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <button onclick="generateConceptBridge()" id="bridgeSubmitBtn" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span data-i18n="bridgeBtn">Translate to Simple Hindi + Desi Analogy</span>
+            </button>
+          </div>
+
+          <!-- Output Display -->
+          <div id="bridgeOutputBox" class="lg:col-span-7">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODULE 2: HINDI VOICE VIVA (मौखिक परीक्षा)
+      ================================================================== -->
+      <section id="panel-viva" class="module-panel hidden space-y-5">
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 mb-1">
+              <i data-lucide="volume-2" class="w-3 h-3"></i>
+              <span>Spoken Concept Check • Web Speech API (hi-IN)</span>
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="vivaTitle">
+              Hindi Voice Viva (मौखिक परीक्षा)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="vivaDesc">
+              Listen to the NCERT question aloud in Hindi, answer by voice (or simulated demo response), and boost your Subject Mastery %.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Viva Question & Mic Panel -->
+          <div class="lg:col-span-6 rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="vivaSelectLabel">Select Subject &amp; Viva Question</label>
+              <select id="vivaQuestionSelect" onchange="onVivaQuestionChange()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+            </div>
+
+            <!-- Spoken Question Card -->
+            <div class="p-4 rounded-2xl bg-slate-900 dark:bg-slate-800/90 text-white space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="vivaSubjectBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Physics • Class 11
+                </span>
+                <button onclick="speakVivaQuestion()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors cursor-pointer">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  <span data-i18n="listenBtn">प्रश्न सुनें (Listen in Hindi)</span>
+                </button>
+              </div>
+              <p id="vivaQuestionEn" class="text-sm font-bold text-slate-100"></p>
+              <p id="vivaQuestionHi" class="text-sm font-semibold text-emerald-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Voice Capture Box -->
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center text-center space-y-3">
+              <button onclick="toggleHindiMic()" id="vivaMicBtn" class="w-16 h-16 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-lg transition-all cursor-pointer">
+                <i data-lucide="mic" class="w-7 h-7"></i>
+              </button>
+              <div>
+                <p id="vivaMicStatus" class="text-sm font-extrabold text-slate-800 dark:text-slate-100" data-i18n="tapSpeakLabel">
+                  Tap to Speak (Hindi Mic)
+                </p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                  Supports natural Hindi &amp; Hinglish explanations
+                </p>
+              </div>
+
+              <!-- Noise-Proof Hackathon Demo Button -->
+              <button onclick="simulateStudentVoice()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-bold cursor-pointer">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span data-i18n="simulateVoiceBtn">Simulate Student Voice Answer (Demo Backup)</span>
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1" data-i18n="transcriptLabel">Your Spoken Answer / Text Input</label>
+              <textarea id="vivaStudentAnswer" rows="3" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="आपका बोला हुआ जवाब यहाँ दिखेगा..."></textarea>
+            </div>
+
+            <button onclick="evaluateVivaAnswer()" id="vivaEvalBtn" class="w-full py-3.5 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span data-i18n="evalVivaBtn">Evaluate Answer &amp; Update Mastery</span>
+            </button>
+          </div>
+
+          <!-- Viva Evaluation Result Card -->
+          <div id="vivaResultPanel" class="lg:col-span-6">
+            <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-8 shadow-card dark:shadow-card-dark h-full flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                <i data-lucide="award" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-800 dark:text-slate-100">Oral Viva Scorecard</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mt-1 leading-relaxed">
+                Speak your answer in Hindi or click <strong>"Simulate Student Voice Answer"</strong> to evaluate concept clarity out of 10.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODULE 3: TERM-VAULT & CONNECTED QUIZ (शब्दकोश और प्रगति)
+      ================================================================== -->
+      <section id="panel-vault" class="module-panel hidden space-y-5">
+
+        <!-- Subject Mastery Rings + Connected Quiz Trigger -->
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="vaultTitle">
+                Term-Vault, Subject Mastery &amp; Connected Auto-Quiz
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="vaultDesc">
+                Every scientific term you learn builds your personal bilingual dictionary and powers your custom revision quiz.
+              </p>
+            </div>
+
+            <button onclick="startTermVaultQuiz()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer self-start md:self-auto">
+              <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+              <span data-i18n="startQuizBtn">Start Auto-Quiz from My Term-Vault</span>
+            </button>
+          </div>
+
+          <!-- Subject Mastery Circular Gauges -->
+          <div id="masteryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Interactive Term-Vault Auto-Quiz Container (Shown when quiz is active) -->
+        <div id="termQuizSection" class="hidden rounded-3xl bg-indigo-50/80 dark:bg-indigo-950/40 border-2 border-indigo-200 dark:border-indigo-500/40 p-5 sm:p-6 shadow-card space-y-4">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Bilingual Flashcards Grid -->
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
+              My Saved Bilingual Flashcards (<span id="vaultWordCount">6</span> Words)
+            </h3>
+            <div class="relative w-full sm:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="vaultFilterInput" oninput="renderVaultModule()" placeholder="Search English or Hindi word..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-9 pr-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <div id="vaultCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Verified Indian Scholarships Strip -->
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+            <span>Verified Government Scholarships &amp; Student Innovation Portals</span>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <a href="https://scholarships.gov.in" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 flex items-center justify-between gap-3 transition-colors">
+              <div>
+                <p class="font-extrabold text-slate-900 dark:text-white">National Scholarship Portal (NSP)</p>
+                <p class="text-slate-500 dark:text-slate-400 mt-0.5">Central &amp; State Pre/Post-Matric &amp; Merit-cum-Means Scholarships</p>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            </a>
+            <a href="https://www.inspireawards-dst.gov.in" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 flex items-center justify-between gap-3 transition-colors">
+              <div>
+                <p class="font-extrabold text-slate-900 dark:text-white">INSPIRE-MANAK Innovation Award</p>
+                <p class="text-slate-500 dark:text-slate-400 mt-0.5">Dept. of Science &amp; Technology grant for school science prototypes</p>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MODULE 4: BEYOND BOOKS & CAREER GPS (किताबी ज्ञान से आगे)
+      ================================================================== -->
+      <section id="panel-career" class="module-panel hidden space-y-5">
+        <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-emerald-950 border border-emerald-500/20 p-6 text-white shadow-card-dark">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span>NEP 2020 Beyond-Textbooks Mentor • 100% Free Pathways</span>
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight" data-i18n="careerTitle">
+                Beyond Books &amp; Career GPS (किताबी ज्ञान से आगे)
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl" data-i18n="careerDesc">
+                Pick your current Class (9–12) and career dream. Get a practical 4-step roadmap, a hands-on mini-project, and verified free courses.
+              </p>
+            </div>
+            <div class="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 text-xs shrink-0">
+              <p class="text-emerald-300 font-bold">Bookmarked Courses</p>
+              <p id="savedCoursesBadge" class="text-xl font-extrabold mt-0.5">0 Saved</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Class & Goal Picker -->
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">1. Current Class</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="selectCareerClass('Class 9')" data-c="Class 9" class="c-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">Class 9</button>
+                <button onclick="selectCareerClass('Class 10')" data-c="Class 10" class="c-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">Class 10</button>
+                <button onclick="selectCareerClass('Class 11')" data-c="Class 11" class="c-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border border-emerald-600 bg-emerald-600 text-white cursor-pointer">Class 11</button>
+                <button onclick="selectCareerClass('Class 12')" data-c="Class 12" class="c-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">Class 12</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-9 space-y-3">
+              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400">2. Select Career Goal or Type Custom Interest</label>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="selectCareerGoal('AI & Data Science Engineer')" data-g="AI & Data Science Engineer" class="g-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-emerald-600 bg-emerald-600 text-white cursor-pointer">
+                  🤖 AI &amp; Data Science Engineer
+                </button>
+                <button onclick="selectCareerGoal('Web & App Developer')" data-g="Web & App Developer" class="g-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                  💻 Web &amp; App Developer
+                </button>
+                <button onclick="selectCareerGoal('Healthcare & Bio-Innovation')" data-g="Healthcare & Bio-Innovation" class="g-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                  🩺 Healthcare &amp; Bio-Innovation
+                </button>
+                <button onclick="selectCareerGoal('Civil Services & Governance')" data-g="Civil Services & Governance" class="g-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                  🏛️ Civil Services &amp; Governance
+                </button>
+                <button onclick="selectCareerGoal('Digital Design & Creator')" data-g="Digital Design & Creator" class="g-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                  🎨 Digital Design &amp; Creator
+                </button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="customCareerInput" placeholder="Or type any custom interest (e.g., Robotics, Agri-Tech, Space Science)..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <button onclick="generateCareerRoadmap()" id="careerBuildBtn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span data-i18n="buildRoadmapBtn">Generate 4-Step Roadmap</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Step Roadmap Cards -->
+        <div id="careerRoadmapGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- =================================================================
+           MANDATORY FOOTER ON EVERY SCREEN
+      ================================================================== -->
+      <footer class="rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+        <p class="text-xs font-bold text-slate-700 dark:text-slate-300">
+          Conceptualized &amp; Built by <span class="text-emerald-700 dark:text-emerald-400">Prince Vishwakarma (प्रिंस विश्वकर्मा)</span> | Class 11 Innovator • Powered by AI &amp; Vibe Coding
+        </p>
+        <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1 font-semibold">
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-500"></i>
+            100% Local-First Privacy
+          </span>
+          <button onclick="openPitchModal()" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline cursor-pointer">
+            About &amp; NIC 2.0 Pitch
+          </button>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+  ====================================================================== -->
+  <nav class="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-slate-900/95 dark:bg-slate-800/95 backdrop-blur-xl border border-slate-700/80 p-1.5 shadow-2xl grid grid-cols-4 gap-1">
+    <button onclick="switchModule('bridge')" id="nav-mob-bridge" class="mob-tab flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-extrabold bg-emerald-600 text-white cursor-pointer">
+      <i data-lucide="book-open-check" class="w-4 h-4 mb-0.5"></i>
+      <span>Bridge</span>
+    </button>
+    <button onclick="switchModule('viva')" id="nav-mob-viva" class="mob-tab flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-bold text-slate-300 cursor-pointer">
+      <i data-lucide="mic" class="w-4 h-4 mb-0.5"></i>
+      <span>Voice Viva</span>
+    </button>
+    <button onclick="switchModule('vault')" id="nav-mob-vault" class="mob-tab flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-bold text-slate-300 cursor-pointer">
+      <i data-lucide="layers" class="w-4 h-4 mb-0.5"></i>
+      <span>Term-Vault</span>
+    </button>
+    <button onclick="switchModule('career')" id="nav-mob-career" class="mob-tab flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-bold text-slate-300 cursor-pointer">
+      <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i>
+      <span>Career GPS</span>
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       ABOUT & NIC 2.0 PITCH MODAL (2-MINUTE JUDGE PRESENTATION)
+  ====================================================================== -->
+  <div id="pitchModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-700 via-slate-900 to-emerald-800 px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-300 border border-white/20">
+            Next-Gen Innovators Challenge (NIC 2.0) • 2-Minute Judge Pitch
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold mt-1">About VidyaSetu AI &amp; Creator Story</h2>
+        </div>
+        <button onclick="closePitchModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 max-h-[75vh] overflow-y-auto">
+        <!-- Creator Card -->
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Conceptualized &amp; Built By</p>
+            <p class="text-base font-extrabold text-slate-900 dark:text-white">Prince Vishwakarma (प्रिंस विश्वकर्मा)</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Class 11 Innovator • Powered by AI &amp; Vibe Coding</p>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base shrink-0">
+            PV
+          </div>
+        </div>
+
+        <!-- 1. Founder-Market Fit -->
+        <div class="space-y-1">
+          <h3 class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] flex items-center justify-center">1</span>
+            <span>Founder-Market Fit: The Board Transition Problem</span>
+          </h3>
+          <p class="leading-relaxed">
+            Over 65% of rural Indian students study in Hindi/State Boards up to Class 10, then hit a sudden English scientific terminology wall in Class 11 CBSE/NCERT. Having personally transitioned from UP Board (Hindi medium) to Class 11 CBSE, I built <strong>VidyaSetu AI</strong> to replace rote memorization with relatable everyday Indian analogies.
+          </p>
+        </div>
+
+        <!-- 2. Anti-ChatGPT Wrapper Moat -->
+        <div class="space-y-1">
+          <h3 class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] flex items-center justify-center">2</span>
+            <span>Why VidyaSetu AI Beats a Generic ChatGPT Wrapper</span>
+          </h3>
+          <ul class="space-y-1.5 pl-2">
+            <li>• <strong>Structured Bilingual Term-Vault:</strong> Automatically extracts difficult English terms and stores them with Hindi pronunciation &amp; audio.</li>
+            <li>• <strong>Connected Term-Vault Auto-Quiz:</strong> Dynamically generates 4-option revision quizzes from the student's own saved words and updates Subject Mastery %.</li>
+            <li>• <strong>Hands-Free Hindi Voice Viva (<code class="font-mono">hi-IN</code>):</strong> Evaluates spoken student explanations for rural learners who hesitate to type in English.</li>
+            <li>• <strong>Anti-Hallucination Verified Portal Radar:</strong> Pairs AI guidance strictly with hardcoded, official Indian portals (<code class="font-mono">scholarships.gov.in</code>, <code class="font-mono">swayam.gov.in</code>, <code class="font-mono">inspireawards-dst.gov.in</code>).</li>
+          </ul>
+        </div>
+
+        <!-- 3. Zero-Hardware Scalability -->
+        <div class="space-y-1">
+          <h3 class="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] flex items-center justify-center">3</span>
+            <span>Zero-Hardware Scalability &amp; Offline Resilience</span>
+          </h3>
+          <p class="leading-relaxed">
+            Runs inside any basic smartphone or school computer lab browser with zero special hardware, local <code class="font-mono">localStorage</code> persistence, and full offline fallback so students in low-connectivity villages never stop learning.
+          </p>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button onclick="closePitchModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold cursor-pointer">
+          Close Pitch Brief
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SETTINGS MODAL (GEMINI API KEY, AUTO-SYNC & RESET DEMO DATA)
+  ====================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="settings" class="w-5 h-5 text-emerald-600"></i>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Settings &amp; Live Gemini AI Sync</h2>
+        </div>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+            Google Gemini API Key (Optional — uses <code class="font-mono">gemini-2.5-flash</code>)
+          </label>
+          <div class="flex gap-2">
+            <input type="password" id="geminiKeyField" placeholder="AIzaSy..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button onclick="saveGeminiKey()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer shrink-0">
+              Save &amp; Auto-Sync
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+            Students or judges can get a free API key from <strong>Google AI Studio</strong> without billing. Saving immediately refreshes the Live AI Updates Radar and unlocks live multimodal Concept Bridge &amp; Career GPS generation.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5">
+          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+          <div>
+            <p class="font-extrabold text-slate-900 dark:text-white">100% Browser Privacy Guarantee</p>
+            <p class="mt-0.5 leading-relaxed">
+              Your API key, saved Term-Vault vocabulary, Viva scores, and Mastery % remain strictly inside your browser's <code class="font-mono">localStorage</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button onclick="resetAllDemoData()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/25 text-xs font-bold cursor-pointer">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset Demo Data</span>
+          </button>
+          <button onclick="closeSettingsModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+  ====================================================================== -->
+  <script>
+    const STORAGE = {
+      API_KEY: 'vidyasetu_api_key_v4',
+      LANG: 'vidyasetu_lang_v4',
+      THEME: 'vidyasetu_theme_v4',
+      TERMS: 'vidyasetu_terms_v4',
+      VIVA: 'vidyasetu_viva_v4',
+      MASTERY: 'vidyasetu_mastery_v4',
+      BOOKMARKS: 'vidyasetu_bookmarks_v4',
+      RADAR: 'vidyasetu_radar_v4'
+    };
+
+    // Hardcoded, 100% Verified Official Indian & Free Learning Portals (Anti-Hallucination)
+    const VERIFIED_PORTALS = {
+      NSP: { name: 'National Scholarship Portal (NSP)', url: 'https://scholarships.gov.in' },
+      INSPIRE: { name: 'INSPIRE-MANAK Innovation Award', url: 'https://www.inspireawards-dst.gov.in' },
+      SWAYAM: { name: 'SWAYAM / NPTEL Free Certificates', url: 'https://swayam.gov.in' },
+      SKILL_INDIA: { name: 'Skill India Digital (NSDC)', url: 'https://www.skillindiadigital.gov.in' },
+      MS_LEARN: { name: 'Microsoft Learn AI Basics', url: 'https://learn.microsoft.com' },
+      FREECODECAMP: { name: 'freeCodeCamp Free Coding', url: 'https://www.freecodecamp.org' }
+    };
+
+    const INITIAL_TERMS = [
+      { en: 'Momentum', pron: 'मोमेंटम', hi: 'संवेग — द्रव्यमान और वेग का गुणनफल (p = m × v)', context: 'A heavy truck moving fast has high momentum.', subject: 'Physics' },
+      { en: 'Inertia', pron: 'इनर्शिया', hi: 'जड़त्व — वस्तु का अपनी विराम या गति की अवस्था बनाए रखने का गुण', context: 'Passengers lean backward when a stationary bus starts.', subject: 'Physics' },
+      { en: 'Chloroplast', pron: 'क्लोरोप्लास्ट', hi: 'हरितलवक — पत्तियों में पाया जाने वाला अंग जहाँ प्रकाश संश्लेषण होता है', context: 'Chloroplast contains green chlorophyll pigment.', subject: 'Biology' },
+      { en: 'Photosynthesis', pron: 'फोटोसिंथेसिस', hi: 'प्रकाश संश्लेषण — सूर्य के प्रकाश से पौधों द्वारा भोजन बनाने की प्रक्रिया', context: 'Plants convert CO2 and water into glucose during photosynthesis.', subject: 'Biology' },
+      { en: 'Electrolysis', pron: 'इलेक्ट्रोलिसिस', hi: 'विद्युत अपघटन — विद्युत धारा प्रवाहित करके रासायनिक यौगिक को तोड़ना', context: 'Electrolysis splits water into hydrogen and oxygen.', subject: 'Chemistry' },
+      { en: 'Cation & Anion', pron: 'कैटायन और एनायन', hi: 'धनायन (+) और ऋणायन (-) — आवेशित परमाणु या आयन', context: 'Positive cations move toward the negative cathode.', subject: 'Chemistry' }
+    ];
+
+    const INITIAL_MASTERY = { Physics: 84, Chemistry: 78, Biology: 86, Mathematics: 74 };
+
+    const DEFAULT_RADAR_CARDS = [
+      {
+        badge: 'Verified Scholarship',
+        color: 'emerald',
+        title: 'National Scholarship Portal (NSP)',
+        tip: 'Check Central & State Pre/Post-Matric scholarship eligibility and keep Aadhaar-seeded bank passbook ready.',
+        portalKey: 'NSP'
+      },
+      {
+        badge: 'Innovation Grant',
+        color: 'indigo',
+        title: 'INSPIRE-MANAK Science Award',
+        tip: 'Submit your Class 9–12 grassroots science idea through your school principal for ₹10,000 prototype funding.',
+        portalKey: 'INSPIRE'
+      },
+      {
+        badge: 'Free Skill Certificate',
+        color: 'amber',
+        title: 'SWAYAM & Microsoft Learn AI',
+        tip: 'Earn 100% free verified certificates in Python, AI basics, and NCERT foundations alongside school classes.',
+        portalKey: 'SWAYAM'
+      }
+    ];
+
+    const BRIDGE_SAMPLES = [
+      {
+        cls: 'Class 11',
+        subj: 'Physics',
+        text: "Newton's Second Law of Motion states that the rate of change of momentum of a body is directly proportional to the applied unbalanced force and takes place in the direction in which the force acts (F = m × a).",
+        title: "Newton's Second Law & Momentum (न्यूटन का दूसरा नियम)",
+        analogy: "क्रिकेट में तेज़ गेंद कैच करते समय खिलाड़ी हाथ पीछे खींचता है ताकि गेंद रुकने का समय बढ़ जाए और हाथों पर लगने वाला झटका (Force) कम हो जाए!",
+        points: [
+          "1. Momentum (संवेग = द्रव्यमान × वेग): भारी वस्तु या तेज़ रफ़्तार दोनों से संवेग बढ़ता है।",
+          "2. Rate of Change: संवेग जितनी तेज़ी से बदलेगा, उतना अधिक बाहरी बल लगेगा।",
+          "3. Direction of Force: वस्तु उसी दिशा में गति करेगी जिधर असंतुलित बल लगाया जाएगा।",
+          "4. Formula (F = m × a): द्रव्यमान स्थिर रहने पर बल बढ़ाने से त्वरण (Acceleration) बढ़ता है।"
+        ],
+        terms: [
+          { en: 'Momentum', pron: 'मोमेंटम', hi: 'संवेग — द्रव्यमान और वेग का गुणनफल (p = mv)', context: 'Rate of change of momentum equals applied force.', subject: 'Physics' },
+          { en: 'Acceleration', pron: 'एक्सेलरेशन', hi: 'त्वरण — समय के साथ वेग परिवर्तन की दर', context: 'Force produces acceleration in the body.', subject: 'Physics' },
+          { en: 'Unbalanced Force', pron: 'अनबैलेंस्ड फोर्स', hi: 'असंतुलित बल — वह शुद्ध बल जो गति की अवस्था बदल दे', context: 'An unbalanced force is needed to start motion.', subject: 'Physics' },
+          { en: 'Proportional', pron: 'प्रोपोर्शनल', hi: 'समानुपाती — एक राशि बढ़ने पर दूसरी का उसी अनुपात में बढ़ना', context: 'Acceleration is directly proportional to force.', subject: 'Physics' }
+        ]
+      },
+      {
+        cls: 'Class 10',
+        subj: 'Biology',
+        text: "Photosynthesis is the autotrophic process by which green plants synthesize glucose from carbon dioxide and water in the presence of sunlight and chlorophyll inside chloroplasts, releasing oxygen as a by-product.",
+        title: "Photosynthesis & Chloroplast (प्रकाश संश्लेषण)",
+        analogy: "जैसे गाँव के घर की रसोई में धूप/चूल्हे की ऊर्जा से दाल-चावल पकता है, वैसे ही पौधे की हरी पत्ती (Chloroplast रसोई) में सूरज की रोशनी से ग्लूकोज़ भोजन बनता है!",
+        points: [
+          "1. Autotrophic Nutrition (स्वपोषी पोषण): हरे पौधे किसी पर निर्भर रहे बिना अपना भोजन खुद बनाते हैं।",
+          "2. Raw Materials: हवा से कार्बन डाइऑक्साइड (CO₂) और जड़ों से पानी (H₂O) लिया जाता है।",
+          "3. Chlorophyll & Sunlight: पत्तियों का हरा वर्णक सूर्य की प्रकाश ऊर्जा को रासायनिक ऊर्जा में बदलता है।",
+          "4. Oxygen Release: भोजन (Glucose) बनने के साथ जीवनदायिनी ऑक्सीजन गैस बाहर निकलती है।"
+        ],
+        terms: [
+          { en: 'Photosynthesis', pron: 'फोटोसिंथेसिस', hi: 'प्रकाश संश्लेषण — सूर्य के प्रकाश से पौधों द्वारा भोजन बनाना', context: 'Leaves perform photosynthesis during daytime.', subject: 'Biology' },
+          { en: 'Chloroplast', pron: 'क्लोरोप्लास्ट', hi: 'हरितलवक — कोशिका का वह भाग जहाँ क्लोरोफिल रहता है', context: 'Chloroplast is the kitchen of the plant cell.', subject: 'Biology' },
+          { en: 'Autotrophic', pron: 'ऑटोट्रॉफ़िक', hi: 'स्वपोषी — स्वयं अपना भोजन संश्लेषित करने वाला जीव', context: 'Green plants show autotrophic nutrition.', subject: 'Biology' },
+          { en: 'Stomata', pron: 'स्टोमेटा', hi: 'रंध्र — पत्तियों की सतह पर सूक्ष्म छिद्र जिनसे गैसें अंदर-बाहर जाती हैं', context: 'CO2 enters leaves through tiny stomata.', subject: 'Biology' }
+        ]
+      },
+      {
+        cls: 'Class 11',
+        subj: 'Chemistry',
+        text: "Electrolysis is a chemical process in which direct electric current passes through an electrolyte solution, causing positive cations to migrate toward the cathode and negative anions toward the anode.",
+        title: "Electrolysis & Ions (विद्युत अपघटन और आयन)",
+        analogy: "जैसे चुंबक के विपरीत ध्रुव एक-दूसरे को खींचते हैं, वैसे ही बैटरी लगाने पर धन आयन (Cation) ऋण सिरे (Cathode) की ओर और ऋण आयन (Anion) धन सिरे (Anode) की ओर भागते हैं!",
+        points: [
+          "1. Electric Decomposition: बिजली प्रवाहित करके किसी रासायनिक यौगिक को उसके अवयवों में तोड़ना।",
+          "2. Electrolyte (विद्युत अपघट्य): वह घोल जिसमें मुक्त आयन होने के कारण बिजली प्रवाहित हो सके।",
+          "3. Cathode & Cation: धनात्मक आयन (Cation) ऋणात्मक इलेक्ट्रोड (Cathode) पर जाकर जमा होते हैं।",
+          "4. Industrial Use: शुद्ध धातु निकालने और पानी से हाइड्रोजन गैस बनाने में इसका उपयोग होता है।"
+        ],
+        terms: [
+          { en: 'Electrolysis', pron: 'इलेक्ट्रोलिसिस', hi: 'विद्युत अपघटन — विद्युत धारा द्वारा रासायनिक विघटन', context: 'Electrolysis is used to purify copper metal.', subject: 'Chemistry' },
+          { en: 'Electrolyte', pron: 'इलेक्ट्रोलाइट', hi: 'विद्युत अपघट्य — आयनों युक्त सुचालक विलयन', context: 'Salt water acts as a good electrolyte.', subject: 'Chemistry' },
+          { en: 'Cation', pron: 'कैटायन', hi: 'धनायन — इलेक्ट्रॉन त्यागने से बना धनावेशित आयन', context: 'Sodium forms a positive Na+ cation.', subject: 'Chemistry' },
+          { en: 'Anion', pron: 'एनायन', hi: 'ऋणायन — इलेक्ट्रॉन ग्रहण करने से बना ऋणावेशित आयन', context: 'Chloride forms a negative Cl- anion.', subject: 'Chemistry' }
+        ]
+      }
+    ];
+
+    const VIVA_QUESTIONS = [
+      {
+        subject: 'Physics',
+        cls: 'Class 11',
+        qEn: 'Why does a cricket fielder pull his hands backward while catching a fast ball?',
+        qHi: 'तेज़ आती हुई क्रिकेट गेंद को कैच करते समय खिलाड़ी अपने हाथ पीछे की ओर क्यों खींचता है?',
+        keywords: ['time', 'समय', 'force', 'बल', 'momentum', 'संवेग', 'कम', 'reduce'],
+        rightPoint: 'You clearly explained that increasing the stopping time reduces the rate of change of momentum and lowers impact force.',
+        missedPoint: 'Mention the exact formula F = Δp / Δt (Force is inversely proportional to time interval) for full board marks.',
+        sample: 'सर, हाथ पीछे खींचने से गेंद को रुकने में ज़्यादा समय (time) मिलता है, जिससे संवेग (momentum) बदलने की दर कम हो जाती है और हाथों पर लगने वाला बल (force) कम हो जाता है।'
+      },
+      {
+        subject: 'Biology',
+        cls: 'Class 10',
+        qEn: 'Why is the chloroplast called the kitchen of a green plant cell?',
+        qHi: 'हरितलवक (Chloroplast) को हरी पादप कोशिका की रसोई क्यों कहा जाता है?',
+        keywords: ['chlorophyll', 'क्लोरोफिल', 'sunlight', 'प्रकाश', 'glucose', 'भोजन', 'photosynthesis'],
+        rightPoint: 'You accurately linked chlorophyll and sunlight trapping to glucose synthesis inside the chloroplast.',
+        missedPoint: 'Also mention that oxygen gas is released as a by-product through stomata.',
+        sample: 'क्योंकि Chloroplast के अंदर क्लोरोफिल होता है जो सूर्य के प्रकाश, कार्बन डाइऑक्साइड और पानी की मदद से प्रकाश संश्लेषण द्वारा पौधे का भोजन (ग्लूकोज़) बनाता है।'
+      },
+      {
+        subject: 'Chemistry',
+        cls: 'Class 11',
+        qEn: 'During electrolysis, which electrode do positive cations move toward and why?',
+        qHi: 'विद्युत अपघटन (Electrolysis) के दौरान धनायन (Cations) किस इलेक्ट्रोड की ओर जाते हैं और क्यों?',
+        keywords: ['cathode', 'कैथोड', 'negative', 'ऋण', 'attract', 'आकर्षण', 'opposite'],
+        rightPoint: 'You correctly identified that positively charged cations migrate toward the negatively charged cathode.',
+        missedPoint: 'Add that cations gain electrons (reduction) once they reach the cathode.',
+        sample: 'धनायन (Cations) पर धनात्मक चार्ज होता है, इसलिए विपरीत आवेश के आकर्षण के कारण वे ऋणात्मक इलेक्ट्रोड यानी Cathode की ओर जाते हैं।'
+      }
+    ];
+
+    const CAREER_DATABASE = {
+      'AI & Data Science Engineer': {
+        tag: 'High-Growth Tech & AI • Zero Coaching Needed',
+        stepsByClass: {
+          'Class 9': 'Strengthen NCERT Linear Equations & Statistics, and spend 30 minutes daily learning beginner Python logic on free platforms.',
+          'Class 10': 'Master Coordinate Geometry & Probability, and build a simple Python quiz or marks calculator before entering Class 11.',
+          'Class 11': 'Opt for Mathematics + Computer Science / IP. Master Python lists, dictionaries, and Vectors/Matrices—the core math behind AI.',
+          'Class 12': 'Build 2 real AI web prototypes, prepare for CUET / JEE / State Engineering entrance, and apply for free student AI fellowships.'
+        },
+        projectTitle: 'District Weather & Crop Yield Pattern Analyzer',
+        projectDesc: 'Collect 30 days of local temperature & rainfall data in a spreadsheet or Python script, visualize trends, and highlight optimal crop sowing periods.',
+        courses: [
+          { title: 'Microsoft Learn: AI & Machine Learning Basics', org: 'Microsoft Official (100% Free Badges)', portal: VERIFIED_PORTALS.MS_LEARN },
+          { title: 'SWAYAM / NPTEL: Python for Data Science', org: 'IIT Madras • Govt of India (Free Certificate)', portal: VERIFIED_PORTALS.SWAYAM },
+          { title: 'Skill India Digital: AI & Data Foundations', org: 'NSDC Govt of India (100% Free)', portal: VERIFIED_PORTALS.SKILL_INDIA }
+        ],
+        scholarships: 'INSPIRE Scholarship (₹80,000/yr for Top 1% Class 12 Science), AICTE Pragati & Saksham Schemes, and NSP Post-Matric.'
+      },
+      'Web & App Developer': {
+        tag: 'Build Real Products & Freelance • Browser-Based',
+        stepsByClass: {
+          'Class 9': 'Learn HTML & CSS basics and design a clean digital noticeboard webpage for your school.',
+          'Class 10': 'Learn JavaScript interactivity and publish your first live website for free on GitHub Pages.',
+          'Class 11': 'Master Tailwind CSS & modern JavaScript/React. Build practical tools solving problems for local teachers or shops.',
+          'Class 12': 'Publish 3 live web apps on GitHub, participate in NIC / SIH Junior hackathons, and pursue BCA or B.Tech CS.'
+        },
+        projectTitle: 'Local Coaching Attendance & Digital Fee Receipt App',
+        projectDesc: 'Build a mobile-friendly single-page web app that lets local tuition teachers mark attendance and generate instant digital receipts.',
+        courses: [
+          { title: 'Responsive Web Design Certification', org: 'freeCodeCamp (Free Verified Certificate)', portal: VERIFIED_PORTALS.FREECODECAMP },
+          { title: 'Microsoft Learn: Web Development for Beginners', org: 'Microsoft Official (100% Free)', portal: VERIFIED_PORTALS.MS_LEARN },
+          { title: 'Skill India Digital: Junior Software Developer', org: 'NSDC Govt of India (Free Certificate)', portal: VERIFIED_PORTALS.SKILL_INDIA }
+        ],
+        scholarships: 'National Scholarship Portal (NSP) Merit-cum-Means, State Skill Stipends, and National Student Hackathon Grants.'
+      },
+      'Healthcare & Bio-Innovation': {
+        tag: 'Medicine, Biotech & Community Health Diagnostics',
+        stepsByClass: {
+          'Class 9': 'Master NCERT Cell Biology, Tissues, and Why Do We Fall Ill with clean labelled diagrams.',
+          'Class 10': 'Focus deeply on Life Processes, Control & Coordination, and Heredity chapters.',
+          'Class 11': 'Master NCERT Human & Plant Physiology line-by-line alongside Organic Chemistry fundamentals.',
+          'Class 12': 'Solve NCERT Exemplar thoroughly for NEET / CUET (B.Sc Biotech, Nursing, Pharmacy, or MBBS).'
+        },
+        projectTitle: 'Village Clean Water & Anemia Awareness Guide',
+        projectDesc: 'Survey 15 local households on safe drinking water and iron-rich nutrition, creating a simple bilingual health checklist.',
+        courses: [
+          { title: 'SWAYAM: Cell Biology & Human Physiology', org: 'UGC / CEC • Govt of India (Free Certificate)', portal: VERIFIED_PORTALS.SWAYAM },
+          { title: 'Skill India Digital: Healthcare & First-Aid Basics', org: 'NSDC Govt of India (100% Free)', portal: VERIFIED_PORTALS.SKILL_INDIA }
+        ],
+        scholarships: 'NSP Post-Matric Scholarship, INSPIRE Science Grant, and State Medical/Nursing Stipend Schemes.'
+      },
+      'Civil Services & Governance': {
+        tag: 'IAS, IPS, State PSC & Public Policy',
+        stepsByClass: {
+          'Class 9': 'Read NCERT History, Geography & Democratic Politics analytically to understand how local governance works.',
+          'Class 10': 'Master Indian Economy sectors and Federalism; practice writing 150-word summaries of national news weekly.',
+          'Class 11': 'Master Class 11 Indian Constitution at Work & Indian Economic Development—the core foundation for UPSC/PSC.',
+          'Class 12': 'Complete Class 12 Polity & Macroeconomics, participate in Youth Parliament debates, and prepare for CUET (BA / Public Policy).'
+        },
+        projectTitle: 'Ward-Level Govt Scheme Access Survey',
+        projectDesc: 'Interview 10 families in your neighborhood to identify document bottlenecks in accessing NSP or Ayushman schemes and propose fixes.',
+        courses: [
+          { title: 'SWAYAM: Indian Constitution & Public Administration', org: 'IGNOU / UGC (Free Govt Certificate)', portal: VERIFIED_PORTALS.SWAYAM },
+          { title: 'Skill India Digital: Digital Governance & Citizen Services', org: 'NSDC Govt of India (100% Free)', portal: VERIFIED_PORTALS.SKILL_INDIA }
+        ],
+        scholarships: 'NSP Post-Matric Scholarship, State Civil Services Prelims Incentive, and Central Sector College Scholarship.'
+      },
+      'Digital Design & Creator': {
+        tag: 'UI/UX Product Design & Bilingual Educational Media',
+        stepsByClass: {
+          'Class 9': 'Practice visual hierarchy, color contrast, and typography by designing school science event posters.',
+          'Class 10': 'Create 2-minute visual concept explainer slides in Hindi & English for classmates.',
+          'Class 11': 'Learn UI/UX wireframing and build clean mobile app prototypes for student-led innovations.',
+          'Class 12': 'Assemble a 5-project design portfolio and apply for B.Des (NID / UCEED) or freelance UI/UX work.'
+        },
+        projectTitle: 'Bilingual NCERT Visual Formula Poster Series',
+        projectDesc: 'Design 5 high-contrast Hindi + English visual infographics simplifying tough Class 10/11 formulas for classroom walls.',
+        courses: [
+          { title: 'freeCodeCamp: Responsive Design & Visual Principles', org: 'freeCodeCamp (Free Verified Certificate)', portal: VERIFIED_PORTALS.FREECODECAMP },
+          { title: 'Skill India Digital: Graphic & Digital Media', org: 'NSDC Govt of India (100% Free)', portal: VERIFIED_PORTALS.SKILL_INDIA }
+        ],
+        scholarships: 'NSP Post-Matric Scholarship, INSPIRE Innovation Showcase, and National Design Competition Grants.'
+      }
+    };
+
+    // Application State
+    let appState = {
+      lang: localStorage.getItem(STORAGE.LANG) || 'en',
+      theme: localStorage.getItem(STORAGE.THEME) || 'light',
+      apiKey: localStorage.getItem(STORAGE.API_KEY) || '',
+      activeModule: 'bridge',
+      terms: JSON.parse(localStorage.getItem(STORAGE.TERMS) || 'null') || [...INITIAL_TERMS],
+      vivaScores: JSON.parse(localStorage.getItem(STORAGE.VIVA) || 'null') || [8.0, 8.5],
+      mastery: JSON.parse(localStorage.getItem(STORAGE.MASTERY) || 'null') || { ...INITIAL_MASTERY },
+      bookmarks: JSON.parse(localStorage.getItem(STORAGE.BOOKMARKS) || 'null') || [],
+      radarCards: JSON.parse(localStorage.getItem(STORAGE.RADAR) || 'null') || [...DEFAULT_RADAR_CARDS],
+      careerClass: 'Class 11',
+      careerGoal: 'AI & Data Science Engineer',
+      lastExtractedTerms: [],
+      bridgePhotoBase64: null,
+      bridgePhotoMime: 'image/jpeg',
+      isRecording: false,
+      recognition: null,
+      quizQuestions: [],
+      quizAnswers: {}
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        subtitle: 'Vernacular Concept-Bridge, Hindi Voice Viva & Beyond-Textbooks Career GPS for Indian Students',
+        pitchBtn: 'About & NIC 2.0 Pitch',
+        menuTitle: 'Student Learning OS',
+        tabBridge: '1. Concept Bridge',
+        tabViva: '2. Hindi Voice Viva',
+        tabVault: '3. Term-Vault & Quiz',
+        tabCareer: '4. Beyond Books GPS',
+        activeTrackLabel: 'Active Track',
+        syncBtnShort: 'Sync Live AI Tips',
+        radarTitle: 'Live AI Updates & Verified Portal Radar',
+        radarDesc: 'AI generates personalized study & skill tips paired strictly with verified Indian government & free learning portals.',
+        syncBtn: 'Sync Live AI Tips',
+        bridgeTitle: 'Concept Bridge (भाषा सेतु)',
+        bridgeDesc: 'Paste any difficult English NCERT paragraph or upload a book page photo to get simple Hindi points, a Desi analogy, and saved vocabulary.',
+        labelClass: 'Class',
+        labelSubject: 'Subject',
+        labelNcertInput: 'English NCERT Paragraph',
+        uploadPhotoBtn: 'Upload Book Page Photo',
+        bridgeBtn: 'Translate to Simple Hindi + Desi Analogy',
+        vivaTitle: 'Hindi Voice Viva (मौखिक परीक्षा)',
+        vivaDesc: 'Listen to the NCERT question aloud in Hindi, answer by voice (or simulated demo response), and boost your Subject Mastery %.',
+        vivaSelectLabel: 'Select Subject & Viva Question',
+        listenBtn: 'प्रश्न सुनें (Listen in Hindi)',
+        tapSpeakLabel: 'Tap to Speak (Hindi Mic)',
+        simulateVoiceBtn: 'Simulate Student Voice Answer (Demo Backup)',
+        transcriptLabel: 'Your Spoken Answer / Text Input',
+        evalVivaBtn: 'Evaluate Answer & Update Mastery',
+        vaultTitle: 'Term-Vault, Subject Mastery & Connected Auto-Quiz',
+        vaultDesc: 'Every scientific term you learn builds your personal bilingual dictionary and powers your custom revision quiz.',
+        startQuizBtn: 'Start Auto-Quiz from My Term-Vault',
+        careerTitle: 'Beyond Books & Career GPS (किताबी ज्ञान से आगे)',
+        careerDesc: 'Pick your current Class (9–12) and career dream. Get a practical 4-step roadmap, a hands-on mini-project, and verified free courses.',
+        buildRoadmapBtn: 'Generate 4-Step Roadmap'
+      },
+      hi: {
+        subtitle: 'भारतीय छात्रों के लिए द्विभाषी NCERT भाषा सेतु, हिंदी वॉइस वाइवा और करियर GPS',
+        pitchBtn: 'परिचय और NIC 2.0 पिच',
+        menuTitle: 'स्टूडेंट लर्निंग OS',
+        tabBridge: '1. भाषा सेतु (Bridge)',
+        tabViva: '2. हिंदी वॉइस वाइवा',
+        tabVault: '3. शब्दकोश और क्विज़',
+        tabCareer: '4. किताबी ज्ञान से आगे',
+        activeTrackLabel: 'वर्तमान लक्ष्य',
+        syncBtnShort: 'लाइव AI टिप्स सिंक करें',
+        radarTitle: 'लाइव AI अपडेट और प्रमाणित पोर्टल रडार',
+        radarDesc: 'AI आपकी कक्षा और लक्ष्य के अनुसार टिप्स देता है—केवल प्रमाणित सरकारी और मुफ्त पोर्टल लिंक के साथ।',
+        syncBtn: 'लाइव AI टिप्स सिंक करें',
+        bridgeTitle: 'कॉन्सेप्ट ब्रिज (भाषा सेतु)',
+        bridgeDesc: 'कठिन अंग्रेजी NCERT पैराग्राफ या किताब की फोटो डालें और सरल हिंदी पॉइंट्स, देसी उदाहरण व शब्दकोश पाएं।',
+        labelClass: 'कक्षा (Class)',
+        labelSubject: 'विषय (Subject)',
+        labelNcertInput: 'अंग्रेजी NCERT पैराग्राफ',
+        uploadPhotoBtn: 'किताब के पेज की फोटो अपलोड करें',
+        bridgeBtn: 'सरल हिंदी और देसी उदाहरण में समझें',
+        vivaTitle: 'हिंदी वॉइस वाइवा (मौखिक परीक्षा)',
+        vivaDesc: 'हिंदी में प्रश्न सुनें, बोलकर (या डेमो बटन से) जवाब दें और अपना Subject Mastery % बढ़ाएं।',
+        vivaSelectLabel: 'विषय और वाइवा प्रश्न चुनें',
+        listenBtn: 'प्रश्न सुनें (Listen in Hindi)',
+        tapSpeakLabel: 'बोलने के लिए माइक दबाएं (Hindi Mic)',
+        simulateVoiceBtn: 'छात्र की आवाज़ का डेमो जवाब भरें',
+        transcriptLabel: 'आपका बोला हुआ जवाब / टेक्स्ट',
+        evalVivaBtn: 'जवाब जाँचें और Mastery अपडेट करें',
+        vaultTitle: 'शब्दकोश (Term-Vault), प्रोग्रेस और ऑटो-क्विज़',
+        vaultDesc: 'आपके द्वारा सीखे गए वैज्ञानिक शब्दों से आपका द्विभाषी शब्दकोश और अभ्यास क्विज़ अपने आप बनता है।',
+        startQuizBtn: 'मेरे शब्दकोश से ऑटो-क्विज़ शुरू करें',
+        careerTitle: 'किताबी ज्ञान से आगे: करियर और फ्री स्किल GPS',
+        careerDesc: 'अपनी कक्षा (9–12) और लक्ष्य चुनें—AI आपको 4-स्टेप रोडमैप, मिनी-प्रोजेक्ट और 100% फ्री सर्टिफिकेट कोर्स बताएगा।',
+        buildRoadmapBtn: '4-स्टेप रोडमैप बनाएं'
+      }
+    };
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      applyLanguage();
+      refreshModeBadge();
+      renderRadarGrid();
+      initVivaDropdown();
+      loadBridgeSample(0);
+      renderVaultModule();
+      renderCareerModule();
+      lucide.createIcons();
+
+      if (appState.apiKey && appState.apiKey.length > 10) {
+        syncLiveRadar(false);
+      }
+    });
+
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = message;
+      banner.classList.remove('hidden');
+      lucide.createIcons();
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3500);
+    }
+
+    // =========================================================================
+    // THEME & LANGUAGE
+    // =========================================================================
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(STORAGE.THEME, appState.theme);
+      applyTheme();
+    }
+
+    function applyTheme() {
+      if (appState.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleLanguage() {
+      appState.lang = appState.lang === 'en' ? 'hi' : 'en';
+      localStorage.setItem(STORAGE.LANG, appState.lang);
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const dict = TRANSLATIONS[appState.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('langToggleText').textContent = appState.lang === 'en' ? 'English → हिंदी' : 'हिंदी → English';
+    }
+
+    // =========================================================================
+    // MODULE SWITCHER
+    // =========================================================================
+    function switchModule(modId) {
+      appState.activeModule = modId;
+      document.querySelectorAll('.module-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`panel-${modId}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.desk-tab').forEach(btn => {
+        btn.className = 'desk-tab w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs font-extrabold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+      });
+      const activeDesk = document.getElementById(`nav-desk-${modId}`);
+      if (activeDesk) {
+        activeDesk.className = 'desk-tab w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs font-extrabold transition-all cursor-pointer bg-emerald-600 text-white shadow-xs';
+      }
+
+      document.querySelectorAll('.mob-tab').forEach(btn => {
+        btn.className = 'mob-tab flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-bold text-slate-300 cursor-pointer';
+      });
+      const activeMob = document.getElementById(`nav-mob-${modId}`);
+      if (activeMob) {
+        activeMob.className = 'mob-tab flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-extrabold bg-emerald-600 text-white cursor-pointer';
+      }
+
+      if (modId === 'vault') renderVaultModule();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // MODALS & SETTINGS
+    // =========================================================================
+    function openPitchModal() {
+      document.getElementById('pitchModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closePitchModal() {
+      document.getElementById('pitchModal').classList.add('hidden');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('geminiKeyField').value = appState.apiKey || '';
+      document.getElementById('settingsModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    async function saveGeminiKey() {
+      const keyVal = document.getElementById('geminiKeyField').value.trim();
+      appState.apiKey = keyVal;
+      if (keyVal) {
+        localStorage.setItem(STORAGE.API_KEY, keyVal);
+      } else {
+        localStorage.removeItem(STORAGE.API_KEY);
+      }
+      refreshModeBadge();
+      closeSettingsModal();
+      await syncLiveRadar(true);
+    }
+
+    function refreshModeBadge() {
+      const isLive = Boolean(appState.apiKey && appState.apiKey.length > 10);
+      const badge = document.getElementById('modeBadge');
+      const dot = document.getElementById('modeDot');
+      const label = document.getElementById('modeLabel');
+
+      if (isLive) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
+        dot.className = 'relative w-2 h-2 rounded-full bg-emerald-500 text-emerald-500 live-dot';
+        label.textContent = 'Live Gemini Sync Active';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25';
+        dot.className = 'relative w-2 h-2 rounded-full bg-amber-500 text-amber-500 live-dot';
+        label.textContent = 'Offline Smart Mode';
+      }
+    }
+
+    function resetAllDemoData() {
+      appState.terms = [...INITIAL_TERMS];
+      appState.vivaScores = [8.0, 8.5];
+      appState.mastery = { ...INITIAL_MASTERY };
+      appState.bookmarks = [];
+      appState.radarCards = [...DEFAULT_RADAR_CARDS];
+      localStorage.setItem(STORAGE.TERMS, JSON.stringify(appState.terms));
+      localStorage.setItem(STORAGE.VIVA, JSON.stringify(appState.vivaScores));
+      localStorage.setItem(STORAGE.MASTERY, JSON.stringify(appState.mastery));
+      localStorage.setItem(STORAGE.BOOKMARKS, JSON.stringify(appState.bookmarks));
+      localStorage.setItem(STORAGE.RADAR, JSON.stringify(appState.radarCards));
+      renderRadarGrid();
+      renderVaultModule();
+      renderCareerModule();
+      closeSettingsModal();
+      showToast('Demo data restored to defaults!');
+    }
+
+    // =========================================================================
+    // LIVE AI UPDATES & VERIFIED PORTAL RADAR (ANTI-HALLUCINATION)
+    // =========================================================================
+    async function syncLiveRadar(userInitiated = false) {
+      const spin1 = document.getElementById('bannerSyncSpin');
+      const spin2 = document.getElementById('sidebarSyncSpin');
+      if (spin1) spin1.classList.add('animate-spin');
+      if (spin2) spin2.classList.add('animate-spin');
+
+      const timeLabel = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+      if (appState.apiKey && appState.apiKey.length > 10) {
+        try {
+          const prompt = `You are VidyaSetu AI mentoring an Indian student in ${appState.careerClass} aiming for "${appState.careerGoal}".
+Generate 3 concise, practical action tips paired strictly with these allowed portal keys: "NSP", "INSPIRE", "SWAYAM", "SKILL_INDIA", "MS_LEARN", "FREECODECAMP".
+Do NOT invent any URLs or fake deadlines. Focus on actionable preparation advice in simple English/Hinglish.
+
+Return ONLY valid JSON array of 3 objects:
+[
+  { "badge": "Scholarship Tip", "color": "emerald", "title": "Short title", "tip": "1-2 crisp sentences", "portalKey": "NSP" },
+  { "badge": "Innovation Challenge", "color": "indigo", "title": "Short title", "tip": "1-2 crisp sentences", "portalKey": "INSPIRE" },
+  { "badge": "Free Skill Path", "color": "amber", "title": "Short title", "tip": "1-2 crisp sentences", "portalKey": "SWAYAM" }
+]`;
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${appState.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+            if (Array.isArray(parsed) && parsed.length >= 3) {
+              appState.radarCards = parsed.slice(0, 3).map((item, idx) => ({
+                badge: item.badge || DEFAULT_RADAR_CARDS[idx].badge,
+                color: ['emerald', 'indigo', 'amber'].includes(item.color) ? item.color : DEFAULT_RADAR_CARDS[idx].color,
+                title: item.title || DEFAULT_RADAR_CARDS[idx].title,
+                tip: item.tip || DEFAULT_RADAR_CARDS[idx].tip,
+                portalKey: VERIFIED_PORTALS[item.portalKey] ? item.portalKey : DEFAULT_RADAR_CARDS[idx].portalKey
+              }));
+              localStorage.setItem(STORAGE.RADAR, JSON.stringify(appState.radarCards));
+              document.getElementById('radarUpdatedAt').textContent = `Live Gemini Synced • ${timeLabel}`;
+              renderRadarGrid();
+              if (userInitiated) showToast(`Live AI tips synced for ${appState.careerClass} (${appState.careerGoal})!`);
+            }
+          }
+        } catch (err) {
+          if (userInitiated) showToast('Offline fallback active—showing verified portals.');
+        }
+      } else {
+        appState.radarCards = [
+          {
+            badge: `${appState.careerClass} Scholarship`,
+            color: 'emerald',
+            title: 'National Scholarship Portal (NSP)',
+            tip: `Tailored for ${appState.careerClass}: Verify your school DISE code & Aadhaar bank seeding to apply on NSP.`,
+            portalKey: 'NSP'
+          },
+          {
+            badge: 'Innovation Grant',
+            color: 'indigo',
+            title: 'INSPIRE-MANAK Science Award',
+            tip: `Turn your ${appState.careerGoal} curiosity into a local problem-solving prototype via school nomination.`,
+            portalKey: 'INSPIRE'
+          },
+          {
+            badge: 'Free Certificate Course',
+            color: 'amber',
+            title: appState.careerGoal.includes('Web') ? 'freeCodeCamp Free Coding' : 'SWAYAM / NPTEL Free Certificates',
+            tip: `Build practical ${appState.careerGoal} skills outside NCERT textbooks at zero cost.`,
+            portalKey: appState.careerGoal.includes('Web') ? 'FREECODECAMP' : 'SWAYAM'
+          }
+        ];
+        document.getElementById('radarUpdatedAt').textContent = `Verified Official Portals • ${timeLabel}`;
+        renderRadarGrid();
+        if (userInitiated) showToast('Radar refreshed with verified Indian portals!');
+      }
+
+      if (spin1) spin1.classList.remove('animate-spin');
+      if (spin2) spin2.classList.remove('animate-spin');
+    }
+
+    function renderRadarGrid() {
+      const grid = document.getElementById('radarGrid');
+      const badgeStyles = {
+        emerald: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
+        indigo: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20',
+        amber: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20'
+      };
+
+      grid.innerHTML = appState.radarCards.map(card => {
+        const portal = VERIFIED_PORTALS[card.portalKey] || VERIFIED_PORTALS.NSP;
+        const bStyle = badgeStyles[card.color] || badgeStyles.emerald;
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col justify-between space-y-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${bStyle}">
+                  ${card.badge}
+                </span>
+                <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5">
+                  <i data-lucide="badge-check" class="w-3 h-3"></i>
+                  Verified
+                </span>
+              </div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+                ${card.title}
+              </h3>
+              <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${card.tip}
+              </p>
+            </div>
+            <a href="${portal.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline pt-1">
+              <span>${portal.name}</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // MODULE 1: CONCEPT BRIDGE (भाषा सेतु)
+    // =========================================================================
+    function loadBridgeSample(index) {
+      const sample = BRIDGE_SAMPLES[index];
+      document.getElementById('bridgeClass').value = sample.cls;
+      document.getElementById('bridgeSubject').value = sample.subj;
+      document.getElementById('bridgeInputText').value = sample.text;
+      clearBridgePhoto();
+      renderBridgeOutput(sample);
+    }
+
+    function handleBridgePhoto(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      appState.bridgePhotoMime = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = () => {
+        appState.bridgePhotoBase64 = reader.result;
+        document.getElementById('bridgePhotoImg').src = reader.result;
+        document.getElementById('bridgePhotoBox').classList.remove('hidden');
+        lucide.createIcons();
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function clearBridgePhoto() {
+      appState.bridgePhotoBase64 = null;
+      document.getElementById('bridgePhotoBox').classList.add('hidden');
+    }
+
+    async function generateConceptBridge() {
+      const cls = document.getElementById('bridgeClass').value;
+      const subj = document.getElementById('bridgeSubject').value;
+      const rawText = document.getElementById('bridgeInputText').value.trim();
+
+      if (!rawText && !appState.bridgePhotoBase64) {
+        showToast('Please paste an English NCERT paragraph or upload a book photo.');
+        return;
+      }
+
+      const btn = document.getElementById('bridgeSubmitBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Creating Desi Analogy...</span>`;
+      lucide.createIcons();
+
+      if (appState.apiKey && appState.apiKey.length > 10) {
+        try {
+          const prompt = `You are VidyaSetu AI, helping Indian Hindi-medium students understand English NCERT concepts.
+Class: ${cls}, Subject: ${subj}
+NCERT Text: ${rawText || '(Analyze the attached NCERT book page image)'}
+
+Return ONLY valid JSON:
+{
+  "title": "Bilingual Concept Title (English + Hindi)",
+  "analogy": "1 relatable everyday Indian rural/school analogy in simple Hindi/Hinglish (2 sentences)",
+  "points": ["4 crisp bullet points in simple Hindi/Hinglish explaining the concept clearly"],
+  "terms": [
+    { "en": "English Scientific Term", "pron": "Hindi pronunciation", "hi": "Simple Hindi meaning", "context": "Short example sentence", "subject": "${subj}" }
+  ]
+}
+Provide 4 extracted scientific terms.`;
+
+          const parts = [{ text: prompt }];
+          if (appState.bridgePhotoBase64) {
+            parts.push({
+              inlineData: {
+                mimeType: appState.bridgePhotoMime,
+                data: appState.bridgePhotoBase64.split(',')[1]
+              }
+            });
+          }
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${appState.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+            renderBridgeOutput(parsed);
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+            lucide.createIcons();
+            return;
+          }
+        } catch (err) {
+          // Seamless offline fallback below
+        }
+      }
+
+      setTimeout(() => {
+        const lower = rawText.toLowerCase();
+        let matched = BRIDGE_SAMPLES.find(s =>
+          (lower.includes('photosynthesis') && s.subj === 'Biology') ||
+          (lower.includes('electrolysis') && s.subj === 'Chemistry') ||
+          (lower.includes('momentum') && s.subj === 'Physics')
+        );
+
+        if (!matched) {
+          matched = {
+            title: `${cls} ${subj}: Bilingual Concept Bridge`,
+            analogy: `सोचिए जैसे स्कूल की प्रार्थना सभा में हर छात्र अपनी तय लाइन में खड़ा होता है, ठीक वैसे ही ${subj} का यह सिद्धांत भी प्रकृति के संतुलन (Equilibrium) के नियम पर काम करता है!`,
+            points: [
+              `1. मुख्य अवधारणा: यह टॉपिक ${cls} ${subj} के मूल सिद्धांत को सरल भाषा में स्पष्ट करता है।`,
+              `2. रटने से बचें: अंग्रेजी के मुख्य वैज्ञानिक शब्दों को उनके हिंदी अर्थ से जोड़कर समझें।`,
+              `3. दैनिक जीवन में उपयोग: हमारे आसपास की मशीनों और प्राकृतिक क्रियाओं में यह नियम लागू होता है।`,
+              `4. परीक्षा सुझाव: उत्तर लिखते समय वैज्ञानिक शब्दों को अंडरलाइन करें और एक साफ़ चित्र बनाएं।`
+            ],
+            terms: [
+              { en: 'Equilibrium', pron: 'इक्विलिब्रियम', hi: 'संतुलन अवस्था — जब विपरीत बल या क्रियाएं बराबर हो जाएं', context: 'A balanced system stays in equilibrium.', subject: subj },
+              { en: 'Proportional', pron: 'प्रोपोर्शनल', hi: 'समानुपाती — एक राशि बढ़ने पर दूसरी का उसी अनुपात में बढ़ना', context: 'Output is directly proportional to input.', subject: subj },
+              { en: 'Synthesis', pron: 'सिंथेसिस', hi: 'संश्लेषण — सरल तत्वों को मिलाकर नया यौगिक बनाना', context: 'Chemical synthesis creates useful compounds.', subject: subj },
+              { en: 'Hypothesis', pron: 'हाइपोथीसिस', hi: 'परिकल्पना — प्रयोग से पहले बनाया गया वैज्ञानिक अनुमान', context: 'Scientists test a hypothesis through experiments.', subject: subj }
+            ]
+          };
+        }
+
+        renderBridgeOutput(matched);
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        lucide.createIcons();
+      }, 350);
+    }
+
+    function renderBridgeOutput(data) {
+      appState.lastExtractedTerms = data.terms || [];
+      const box = document.getElementById('bridgeOutputBox');
+
+      const termCards = appState.lastExtractedTerms.map(t => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-700 dark:text-emerald-400">${t.en}</span>
+            <span class="text-[10px] text-slate-400">${t.pron || ''}</span>
+          </div>
+          <p class="text-slate-700 dark:text-slate-200 font-semibold">${t.hi}</p>
+        </div>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-card dark:shadow-card-dark space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${data.title}</h3>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              Bilingual Ready
+            </span>
+          </div>
+
+          <!-- Desi Analogy Box -->
+          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+              <i data-lucide="lightbulb" class="w-4 h-4"></i>
+              <span>Desi Analogy (रोज़मर्रा का आसान उदाहरण)</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-relaxed">${data.analogy}</p>
+          </div>
+
+          <!-- 4 Simple Hindi/Hinglish Points -->
+          <div class="space-y-2.5">
+            ${(data.points || []).map(pt => `
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                ${pt}
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 4 Extracted Terms + 1-Click Save All Button -->
+          <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-700 dark:text-slate-300">
+                Extracted Key Terms (${appState.lastExtractedTerms.length}):
+              </span>
+              <button onclick="saveAllExtractedTerms()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-xs transition-colors cursor-pointer self-start sm:self-auto">
+                <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                <span>Save All to My Term-Vault</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${termCards}</div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function saveAllExtractedTerms() {
+      if (!appState.lastExtractedTerms.length) return;
+      let addedCount = 0;
+      appState.lastExtractedTerms.forEach(item => {
+        if (item.en && item.hi && !appState.terms.some(t => t.en.toLowerCase() === item.en.toLowerCase())) {
+          appState.terms.unshift(item);
+          addedCount++;
+        }
+      });
+      localStorage.setItem(STORAGE.TERMS, JSON.stringify(appState.terms));
+      document.getElementById('sidebarVaultBadge').textContent = appState.terms.length;
+      showToast(
+        addedCount > 0
+          ? `Saved ${addedCount} new terms to your Term-Vault!`
+          : 'All extracted terms are already in your Term-Vault!'
+      );
+    }
+
+    // =========================================================================
+    // MODULE 2: HINDI VOICE VIVA (मौखिक परीक्षा)
+    // =========================================================================
+    function initVivaDropdown() {
+      const sel = document.getElementById('vivaQuestionSelect');
+      sel.innerHTML = VIVA_QUESTIONS.map((q, idx) => `<option value="${idx}">${q.subject} (${q.cls}) — ${q.qEn}</option>`).join('');
+      onVivaQuestionChange();
+    }
+
+    function onVivaQuestionChange() {
+      const idx = Number(document.getElementById('vivaQuestionSelect').value) || 0;
+      const q = VIVA_QUESTIONS[idx];
+      document.getElementById('vivaSubjectBadge').textContent = `${q.subject} • ${q.cls}`;
+      document.getElementById('vivaQuestionEn').textContent = q.qEn;
+      document.getElementById('vivaQuestionHi').textContent = q.qHi;
+      document.getElementById('vivaStudentAnswer').value = '';
+    }
+
+    function speakVivaQuestion() {
+      const idx = Number(document.getElementById('vivaQuestionSelect').value) || 0;
+      const q = VIVA_QUESTIONS[idx];
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech output not supported in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(q.qHi);
+      utter.lang = 'hi-IN';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+      showToast('Speaking Hindi question aloud...');
+    }
+
+    function toggleHindiMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Mic unavailable in this browser—click "Simulate Student Voice Answer" below!');
+        return;
+      }
+      if (appState.isRecording && appState.recognition) {
+        appState.recognition.stop();
+        return;
+      }
+
+      const rec = new SpeechRec();
+      rec.lang = 'hi-IN';
+      rec.interimResults = true;
+
+      const btn = document.getElementById('vivaMicBtn');
+      const status = document.getElementById('vivaMicStatus');
+      const box = document.getElementById('vivaStudentAnswer');
+
+      rec.onstart = () => {
+        appState.isRecording = true;
+        btn.classList.add('mic-recording', 'bg-rose-600');
+        btn.classList.remove('bg-emerald-600');
+        status.textContent = 'Listening in Hindi... Speak now (Tap to Stop)';
+      };
+      rec.onresult = (e) => {
+        let transcript = '';
+        for (let i = 0; i < e.results.length; i++) transcript += e.results[i][0].transcript;
+        box.value = transcript;
+      };
+      rec.onerror = () => {
+        showToast('Mic paused—use "Simulate Student Voice Answer" if hall is noisy.');
+      };
+      rec.onend = () => {
+        appState.isRecording = false;
+        btn.classList.remove('mic-recording', 'bg-rose-600');
+        btn.classList.add('bg-emerald-600');
+        status.textContent = 'Tap to Speak (Hindi Mic)';
+      };
+
+      appState.recognition = rec;
+      rec.start();
+    }
+
+    function simulateStudentVoice() {
+      const idx = Number(document.getElementById('vivaQuestionSelect').value) || 0;
+      document.getElementById('vivaStudentAnswer').value = VIVA_QUESTIONS[idx].sample;
+      showToast('Simulated Hindi student voice answer loaded!');
+    }
+
+    async function evaluateVivaAnswer() {
+      const idx = Number(document.getElementById('vivaQuestionSelect').value) || 0;
+      const q = VIVA_QUESTIONS[idx];
+      const studentText = document.getElementById('vivaStudentAnswer').value.trim();
+
+      if (!studentText) {
+        showToast('Please speak or enter your answer first.');
+        return;
+      }
+
+      const btn = document.getElementById('vivaEvalBtn');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Evaluating Concept Clarity...</span>`;
+      lucide.createIcons();
+
+      let score = 8.5;
+      let rightPoint = q.rightPoint;
+      let missedPoint = q.missedPoint;
+
+      if (appState.apiKey && appState.apiKey.length > 10) {
+        try {
+          const prompt = `Evaluate this Indian student's spoken Hindi/Hinglish answer for an NCERT oral viva.
+Question: ${q.qEn} (${q.qHi})
+Student Answer: ${studentText}
+
+Return ONLY valid JSON:
+{
+  "score": 8.5,
+  "rightPoint": "What the student got right (encouraging, 1-2 sentences)",
+  "missedPoint": "One gentle key concept or formula tip to score 10/10"
+}`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${appState.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+            score = Math.min(10, Math.max(1, Number(parsed.score) || 8.5));
+            rightPoint = parsed.rightPoint || rightPoint;
+            missedPoint = parsed.missedPoint || missedPoint;
+          }
+        } catch (e) {}
+      } else {
+        const lower = studentText.toLowerCase();
+        const matches = q.keywords.filter(k => lower.includes(k.toLowerCase())).length;
+        if (matches >= 4) {
+          score = 9.0;
+        } else if (matches >= 2) {
+          score = 7.5;
+        } else {
+          score = 6.0;
+          rightPoint = 'Good effort speaking out the concept in your own words!';
+        }
+      }
+
+      appState.vivaScores.push(score);
+      localStorage.setItem(STORAGE.VIVA, JSON.stringify(appState.vivaScores));
+      appState.mastery[q.subject] = Math.min(99, (appState.mastery[q.subject] || 75) + 4);
+      localStorage.setItem(STORAGE.MASTERY, JSON.stringify(appState.mastery));
+
+      document.getElementById('vivaResultPanel').innerHTML = `
+        <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-6 shadow-card dark:shadow-card-dark h-full flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  Viva Evaluated
+                </span>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1">${q.subject} Concept Clarity</h3>
+              </div>
+              <div class="text-right">
+                <p class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">${score}<span class="text-base text-slate-400">/10</span></p>
+                <p class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">+4% Mastery Updated</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
+              <p class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>What You Got Right (सही समझाया)</span>
+              </p>
+              <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${rightPoint}</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1">
+              <p class="text-xs font-extrabold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                <span>Key Concept Missed / Tip (10/10 के लिए सुझाव)</span>
+              </p>
+              <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${missedPoint}</p>
+            </div>
+          </div>
+
+          <button onclick="switchModule('vault')" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <span>See Updated Mastery in Term-Vault</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+
+      btn.disabled = false;
+      btn.innerHTML = prevHtml;
+      lucide.createIcons();
+      showToast(`Viva scored ${score}/10! ${q.subject} Mastery increased to ${appState.mastery[q.subject]}%.`);
+    }
+
+    // =========================================================================
+    // MODULE 3: TERM-VAULT & CONNECTED AUTO-QUIZ
+    // =========================================================================
+    function renderVaultModule() {
+      document.getElementById('sidebarVaultBadge').textContent = appState.terms.length;
+      document.getElementById('vaultWordCount').textContent = appState.terms.length;
+
+      // Render SVG Circular Mastery Gauges
+      const masteryGrid = document.getElementById('masteryGrid');
+      const radius = 30;
+      const circumference = 2 * Math.PI * radius;
+
+      masteryGrid.innerHTML = Object.entries(appState.mastery).map(([subj, pct]) => {
+        const offset = circumference - (pct / 100) * circumference;
+        const color = pct >= 85 ? '#10b981' : pct >= 75 ? '#6366f1' : '#f59e0b';
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex flex-col items-center text-center">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="${radius}" stroke="currentColor" stroke-width="7" fill="transparent" class="text-slate-200 dark:text-slate-700" />
+                <circle cx="40" cy="40" r="${radius}" stroke="${color}" stroke-width="7" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" stroke-linecap="round" fill="transparent" />
+              </svg>
+              <span class="absolute text-sm font-extrabold text-slate-900 dark:text-white">${pct}%</span>
+            </div>
+            <p class="text-xs font-extrabold text-slate-800 dark:text-slate-200 mt-1.5">${subj}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Render Searchable Bilingual Flashcards
+      const query = (document.getElementById('vaultFilterInput')?.value || '').toLowerCase();
+      const filtered = appState.terms.filter(t =>
+        t.en.toLowerCase().includes(query) ||
+        t.hi.toLowerCase().includes(query) ||
+        (t.subject || '').toLowerCase().includes(query)
+      );
+
+      document.getElementById('vaultCardsGrid').innerHTML = filtered.map(t => `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 hover:border-emerald-400 transition-colors flex flex-col justify-between space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500">
+                ${t.subject || 'NCERT'}
+              </span>
+              <h4 class="text-base font-extrabold text-emerald-700 dark:text-emerald-400 mt-1.5">${t.en}</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">${t.pron || ''}</p>
+            </div>
+            <button onclick="speakEnglishTerm('${t.en.replace(/'/g, "\\'")}')" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-emerald-600 hover:bg-emerald-600 hover:text-white transition-colors cursor-pointer" title="Pronounce Term">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="pt-2 border-t border-slate-200/80 dark:border-slate-700/80 space-y-1">
+            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-relaxed">${t.hi}</p>
+            ${t.context ? `<p class="text-[11px] italic text-slate-500 dark:text-slate-400">"${t.context}"</p>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function speakEnglishTerm(word) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = 'en-IN';
+      window.speechSynthesis.speak(u);
+    }
+
+    // Connected Ecosystem Feature: Auto-Quiz built dynamically from saved Term-Vault words
+    function startTermVaultQuiz() {
+      if (appState.terms.length < 4) {
+        showToast('Save at least 4 words in your Term-Vault to generate a quiz!');
+        return;
+      }
+
+      const pool = [...appState.terms].sort(() => Math.random() - 0.5);
+      const selected = pool.slice(0, Math.min(4, pool.length));
+
+      appState.quizQuestions = selected.map(target => {
+        const distractors = appState.terms
+          .filter(t => t.en !== target.en)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3)
+          .map(d => d.hi);
+
+        const options = [target.hi, ...distractors].sort(() => Math.random() - 0.5);
+        return {
+          term: target.en,
+          pron: target.pron,
+          subject: target.subject || 'Physics',
+          correctMeaning: target.hi,
+          options
+        };
+      });
+
+      appState.quizAnswers = {};
+      const sec = document.getElementById('termQuizSection');
+      sec.classList.remove('hidden');
+      renderTermQuiz();
+      sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderTermQuiz() {
+      const sec = document.getElementById('termQuizSection');
+      const total = appState.quizQuestions.length;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const correctCount = appState.quizQuestions.filter((q, idx) => appState.quizAnswers[idx] === q.correctMeaning).length;
+
+      const questionsHtml = appState.quizQuestions.map((q, qIdx) => {
+        const picked = appState.quizAnswers[qIdx];
+        const isAnswered = Boolean(picked);
+        const isRight = picked === q.correctMeaning;
+
+        return `
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                Q${qIdx + 1}. What is the accurate meaning of <span class="text-indigo-600 dark:text-indigo-400 underline">${q.term}</span> (${q.pron})?
+              </p>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">${q.subject}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((opt, oIdx) => {
+                let cls = 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400';
+                if (picked === opt) {
+                  cls = opt === q.correctMeaning
+                    ? 'bg-emerald-600 border-emerald-600 text-white font-bold'
+                    : 'bg-rose-500/15 border-rose-500 text-rose-800 dark:text-rose-200 font-bold';
+                }
+                return `
+                  <button onclick="answerTermQuiz(${qIdx}, ${oIdx})" class="text-left p-3 rounded-xl border text-xs transition-all cursor-pointer ${cls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${isAnswered ? `
+              <div class="p-2.5 rounded-xl text-xs ${isRight ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300' : 'bg-amber-500/10 text-amber-900 dark:text-amber-200'}">
+                ${isRight
+                  ? `<strong>✓ Correct!</strong> Great job remembering "${q.term}".`
+                  : `<strong>Encouraging Hint:</strong> "${q.term}" (${q.pron}) means <em>${q.correctMeaning}</em>. Try another option or review it in your Term-Vault!`}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      sec.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">
+              Connected Ecosystem Quiz
+            </span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+              Auto-Generated Quiz from Your Saved Vocabulary (${answeredCount}/${total} Answered)
+            </h3>
+          </div>
+          <button onclick="closeTermQuiz()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold cursor-pointer">
+            Close Quiz
+          </button>
+        </div>
+
+        <div class="space-y-3">${questionsHtml}</div>
+
+        ${answeredCount === total ? `
+          <div class="p-4 rounded-2xl bg-emerald-600 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-extrabold">Quiz Completed! You scored ${correctCount} / ${total}</p>
+              <p class="text-xs text-emerald-100">Your Subject Mastery % has been automatically boosted!</p>
+            </div>
+            <button onclick="startTermVaultQuiz()" class="px-4 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold cursor-pointer self-start sm:self-auto">
+              Practice New Questions
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function answerTermQuiz(qIdx, optIdx) {
+      const q = appState.quizQuestions[qIdx];
+      const chosen = q.options[optIdx];
+      const wasAlreadyCorrect = appState.quizAnswers[qIdx] === q.correctMeaning;
+      appState.quizAnswers[qIdx] = chosen;
+
+      if (!wasAlreadyCorrect && chosen === q.correctMeaning) {
+        const subj = q.subject in appState.mastery ? q.subject : 'Physics';
+        appState.mastery[subj] = Math.min(99, (appState.mastery[subj] || 75) + 2);
+        localStorage.setItem(STORAGE.MASTERY, JSON.stringify(appState.mastery));
+        renderVaultModule();
+      }
+      renderTermQuiz();
+    }
+
+    function closeTermQuiz() {
+      document.getElementById('termQuizSection').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODULE 4: BEYOND BOOKS & CAREER GPS (किताबी ज्ञान से आगे)
+    // =========================================================================
+    function selectCareerClass(cls) {
+      appState.careerClass = cls;
+      document.getElementById('sidebarClassTag').textContent = cls;
+      document.querySelectorAll('.c-btn').forEach(btn => {
+        btn.className = btn.getAttribute('data-c') === cls
+          ? 'c-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border border-emerald-600 bg-emerald-600 text-white cursor-pointer'
+          : 'c-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer';
+      });
+      renderCareerModule();
+      syncLiveRadar(false);
+    }
+
+    function selectCareerGoal(goal) {
+      appState.careerGoal = goal;
+      document.getElementById('customCareerInput').value = '';
+      document.getElementById('sidebarGoalText').textContent = goal;
+      document.querySelectorAll('.g-btn').forEach(btn => {
+        btn.className = btn.getAttribute('data-g') === goal
+          ? 'g-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-emerald-600 bg-emerald-600 text-white cursor-pointer'
+          : 'g-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 cursor-pointer';
+      });
+      renderCareerModule();
+      syncLiveRadar(false);
+    }
+
+    async function generateCareerRoadmap() {
+      const customVal = document.getElementById('customCareerInput').value.trim();
+      const targetGoal = customVal || appState.careerGoal;
+      if (customVal) {
+        appState.careerGoal = customVal;
+        document.getElementById('sidebarGoalText').textContent = customVal;
+      }
+
+      const btn = document.getElementById('careerBuildBtn');
+      const prev = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Building Roadmap...</span>`;
+      lucide.createIcons();
+
+      if (appState.apiKey && appState.apiKey.length > 10) {
+        try {
+          const prompt = `You are VidyaSetu AI Career Mentor guiding an Indian student in ${appState.careerClass} interested in "${targetGoal}".
+Return ONLY valid JSON:
+{
+  "title": "${targetGoal}",
+  "tag": "Inspiring 4-word tagline",
+  "step1": "Immediate practical action for ${appState.careerClass} right now (2-3 crisp sentences)",
+  "projectTitle": "Hands-on mini-project title beyond textbooks",
+  "projectDesc": "How the student can build it practically with zero budget",
+  "portalKeys": ["SWAYAM", "SKILL_INDIA"],
+  "scholarships": "Relevant verified scholarships & competitions (e.g., NSP, INSPIRE-MANAK)"
+}`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${appState.apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+            const mappedCourses = (parsed.portalKeys || ['SWAYAM', 'SKILL_INDIA'])
+              .map(k => VERIFIED_PORTALS[k] || VERIFIED_PORTALS.SWAYAM)
+              .map(p => ({ title: `${p.name} — ${targetGoal} Track`, org: 'Verified Free Learning Portal', portal: p }));
+
+            renderCareerCards({
+              title: parsed.title || targetGoal,
+              tag: parsed.tag || 'Skill-First Career GPS',
+              step1: parsed.step1,
+              projectTitle: parsed.projectTitle,
+              projectDesc: parsed.projectDesc,
+              courses: mappedCourses,
+              scholarships: parsed.scholarships
+            });
+            syncLiveRadar(false);
+            btn.disabled = false;
+            btn.innerHTML = prev;
+            lucide.createIcons();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      setTimeout(() => {
+        renderCareerModule();
+        syncLiveRadar(false);
+        btn.disabled = false;
+        btn.innerHTML = prev;
+        lucide.createIcons();
+      }, 300);
+    }
+
+    function renderCareerModule() {
+      const preset = CAREER_DATABASE[appState.careerGoal];
+      if (preset) {
+        renderCareerCards({
+          title: appState.careerGoal,
+          tag: preset.tag,
+          step1: preset.stepsByClass[appState.careerClass] || preset.stepsByClass['Class 11'],
+          projectTitle: preset.projectTitle,
+          projectDesc: preset.projectDesc,
+          courses: preset.courses,
+          scholarships: preset.scholarships
+        });
+      } else {
+        renderCareerCards({
+          title: appState.careerGoal,
+          tag: 'Custom Skill-First Career GPS • Zero-Cost Learning',
+          step1: `In ${appState.careerClass}, connect your NCERT Science/Math/Social concepts with practical skills needed for ${appState.careerGoal}. Dedicate 45 minutes daily outside textbooks to free foundational modules.`,
+          projectTitle: `${appState.careerGoal} Grassroots Problem-Solving Prototype`,
+          projectDesc: `Identify a real challenge in your school or village connected to ${appState.careerGoal}, design a step-by-step solution, and showcase it at your school science exhibition.`,
+          courses: [
+            { title: `SWAYAM / NPTEL Foundational Courses`, org: 'Ministry of Education, Govt of India (Free Certificate)', portal: VERIFIED_PORTALS.SWAYAM },
+            { title: `Skill India Digital Career Readiness`, org: 'NSDC Govt of India (100% Free)', portal: VERIFIED_PORTALS.SKILL_INDIA }
+          ],
+          scholarships: 'National Scholarship Portal (NSP), INSPIRE-MANAK Innovation Grant, and NIC 2.0 Student Showcase.'
+        });
+      }
+    }
+
+    function renderCareerCards(data) {
+      document.getElementById('savedCoursesBadge').textContent = `${appState.bookmarks.length} Saved`;
+      const grid = document.getElementById('careerRoadmapGrid');
+
+      const coursesHtml = (data.courses || []).map(c => {
+        const isSaved = appState.bookmarks.includes(c.title);
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white">${c.title}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">100% FREE</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${c.org}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleBookmarkCourse('${c.title.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition-colors cursor-pointer ${isSaved ? 'bg-amber-500/20 border-amber-500/40 text-amber-800 dark:text-amber-300' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">
+                ${isSaved ? '★ Saved' : '☆ Save'}
+              </button>
+              <a href="${c.portal.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold">
+                <span>Visit</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.innerHTML = `
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Step 1 -->
+          <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                Step 1 • Immediate Action for ${appState.careerClass}
+              </span>
+              <span class="text-[11px] font-bold text-slate-400">${data.tag}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">${data.title}</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              ${data.step1}
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">
+              <i data-lucide="hammer" class="w-3.5 h-3.5"></i>
+              <span>Step 2 • Hands-On Mini-Project Beyond Textbooks</span>
+            </span>
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-white">${data.projectTitle}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${data.projectDesc}</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Step 3 -->
+          <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-3">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-300">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+              <span>Step 3 • 100% Free Certified Courses (Verified Portals)</span>
+            </span>
+            <div class="space-y-2.5">${coursesHtml}</div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="rounded-3xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 p-5 shadow-card dark:shadow-card-dark space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-700 dark:text-purple-300">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i>
+              <span>Step 4 • Hackathons &amp; Scholarships to Target</span>
+            </span>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${data.scholarships}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${VERIFIED_PORTALS.NSP.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 dark:text-emerald-400 hover:underline">
+                <span>Apply on NSP Portal</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+              <span class="text-slate-300">•</span>
+              <a href="${VERIFIED_PORTALS.INSPIRE.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">
+                <span>INSPIRE-MANAK Portal</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function toggleBookmarkCourse(courseTitle) {
+      const idx = appState.bookmarks.indexOf(courseTitle);
+      if (idx === -1) {
+        appState.bookmarks.push(courseTitle);
+        showToast('Course bookmarked to your saved list!');
+      } else {
+        appState.bookmarks.splice(idx, 1);
+        showToast('Removed from saved courses.');
+      }
+      localStorage.setItem(STORAGE.BOOKMARKS, JSON.stringify(appState.bookmarks));
+      renderCareerModule();
+    }
+  </script>
+</body>
+</html>
